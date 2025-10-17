@@ -1,0 +1,130 @@
+  <div class="sefer-arama-page" style="margin-top: -10px;">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="gradient-text">Türkiye'nin</span> En Güvenilir<br />
+            Otobüs Bileti Platformu
+          </h1>
+          <p class="hero-subtitle">
+            Binlerce sefer arasından size en uygununu bulun. Güvenli, hızlı ve kolay bilet alma deneyimi.
+          </p>
+
+          <div class="search-card">
+            <div class="search-form">
+              <!-- Nereden -->
+              <div class="input-group">
+                <div class="input-wrapper">
+                  <label for="from">Nereden</label>
+                  <select id="from" [(ngModel)]="journeyDto.from" (click)="loadStations()">
+                    <option value="" disabled selected>Şehir seçin</option>
+                    <option *ngFor="let station of stations" [value]="station.city">
+                      {{ station.city }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              
+
+              <!-- Nereye -->
+              <div class="input-group">
+                <div class="input-wrapper">
+                  <label for="to">Nereye</label>
+                  <select id="to" [(ngModel)]="journeyDto.to" (click)="loadStations()">
+                    <option value="" disabled selected>Şehir seçin</option>
+                    <option *ngFor="let station of stations" [value]="station.city">
+                      {{ station.city }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+
+
+              <!-- Tarih -->
+              <div class="input-group">
+                <div class="input-wrapper">
+                  <label for="date">Tarih</label>
+                  <input type="date" id="date" [(ngModel)]="journeyDto.date" />
+                </div>
+              </div>
+
+              <!-- Ara Butonu -->
+              <button class="btn-search" (click)="searchTrips()">
+                <span>Sefer Ara</span>
+              </button>
+            </div>
+          </div>
+        </div>
+    </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Neden BusX?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z"
+                  stroke="currentColor" stroke-width="2" />
+                <path d="M16 10V16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>7/24 Destek</h3>
+            <p>Her zaman yanınızdayız. Sorularınız için 7/24 müşteri desteği.</p>
+          </div>
+
+          <div class="feature-card" (click)="checkJourneysAPI()" style="cursor: pointer;">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                <path d="M10 10V8C10 6.89543 10.8954 6 12 6H20C21.1046 6 22 6.89543 22 8V10M16 18V22"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>JurneysAPI Healt Check</h3>
+            <p>JurneysAPI sağlık durum kontrolü için tıklayınız.</p>
+          </div>
+
+          <div class="feature-card" (click)="checkTicketsAPI()" style="cursor: pointer;">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 14L16 4L4 14V26C4 27.1046 4.89543 28 6 28H26C27.1046 28 28 27.1046 28 26V14Z"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 28V16H20V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>TicketsAPI Healt Check</h3>
+            <p>TicketsAPI sağlık durum kontrolü için tıklayınız.</p>
+          </div>
+
+          <div class="feature-card" >
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 4L4 10L16 16L28 10L16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M4 20L16 26L28 20M4 15L16 21L28 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Geniş Seçenek</h3>
+            <p>Yüzlerce otobüs firması ve binlerce sefer arasından seçim yapın.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+  <!-- Modal / Popup -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+      <span class="close-btn" (click)="closeModal()">&times;</span>
+      <h2>{{ modalTitle }}</h2>
+      <pre *ngIf="healthData">{{ healthData | json }}</pre>
+    </div>
+  </div>

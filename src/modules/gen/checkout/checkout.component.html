@@ -1,0 +1,189 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <button class="back-button" (click)="backToSeatSelection()">
+      ← Geri
+    </button>
+    <h1>Ödeme ve Yolcu Bilgileri</h1>
+  </div>
+
+  <div class="checkout-content" *ngIf="checkoutData">
+    <div class="journey-summary">
+      <h2>Rezervasyon Özeti</h2>
+      <div class="summary-item">
+        <span>Sefer Numarası:</span>
+        <strong>#{{ checkoutData.journeyId }}</strong>
+      </div>
+      <div class="summary-item">
+        <span>Seçilen Koltuklar:</span>
+        <strong>{{ checkoutData.selectedSeats.join(', ') }}</strong>
+      </div>
+      <div class="summary-item">
+        <span>Toplam Tutar:</span>
+        <strong class="total-price">{{ checkoutData.totalPrice }} TL</strong>
+      </div>
+    </div>
+
+    <div class="passengers-section">
+      <h2>Yolcu Bilgileri</h2>
+
+      <div class="passenger-card" *ngFor="let passenger of passengers; let i = index">
+        <h3>Koltuk {{ passenger.seatNo }} - Yolcu {{ i + 1 }}</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ad *</label>
+            <input
+              type="text"
+              [(ngModel)]="passenger.passengerName"
+              placeholder="Adınız"
+              class="form-control"
+              [disabled]="loading"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Soyad *</label>
+            <input
+              type="text"
+              [(ngModel)]="passenger.passengerSurname"
+              placeholder="Soyadınız"
+              class="form-control"
+              [disabled]="loading"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>TC Kimlik No *</label>
+            <input
+              type="text"
+              [value]="passenger.tcNo"
+              (input)="formatTC(passenger, $event)"
+              placeholder="11 haneli TC kimlik numaranız"
+              class="form-control"
+              maxlength="11"
+              [disabled]="loading"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Cinsiyet *</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input
+                  type="radio"
+                  [name]="'gender' + i"
+                  [value]="true"
+                  [(ngModel)]="passenger.isMale"
+                  [disabled]="loading"
+                />
+                <span>Erkek</span>
+              </label>
+              <label class="radio-label">
+                <input
+                  type="radio"
+                  [name]="'gender' + i"
+                  [value]="false"
+                  [(ngModel)]="passenger.isMale"
+                  [disabled]="loading"
+                />
+                <span>Kadın</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-section">
+      <h2>Ödeme Bilgileri</h2>
+
+      <div class="payment-card">
+        <div class="form-group">
+          <label>Kart Üzerindeki İsim *</label>
+          <input
+            type="text"
+            [(ngModel)]="creditCard.cardHolder"
+            placeholder="AD SOYAD"
+            class="form-control"
+            [disabled]="loading"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Kart Numarası *</label>
+          <input
+            type="text"
+            [value]="creditCard.cardNumber"
+            (input)="formatCardNumber($event)"
+            placeholder="0000 0000 0000 0000"
+            class="form-control"
+            maxlength="19"
+            [disabled]="loading"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Son Kullanma Tarihi *</label>
+            <div class="expiry-group">
+              <select
+                [(ngModel)]="creditCard.expiryMonth"
+                class="form-control"
+                [disabled]="loading"
+              >
+                <option value="">Ay</option>
+                <option *ngFor="let month of months" [value]="month">{{ month }}</option>
+              </select>
+              <span class="separator">/</span>
+              <select
+                [(ngModel)]="creditCard.expiryYear"
+                class="form-control"
+                [disabled]="loading"
+              >
+                <option value="">Yıl</option>
+                <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>CVV *</label>
+            <input
+              type="text"
+              [value]="creditCard.cvv"
+              (input)="formatCVV($event)"
+              placeholder="000"
+              class="form-control"
+              maxlength="3"
+              [disabled]="loading"
+            />
+          </div>
+        </div>
+
+        <div class="payment-info">
+          <p>Ödemeniz güvenli bir şekilde işlenir. Kredi kartı bilgileriniz saklanmaz.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-footer">
+      <button
+        class="btn-cancel"
+        (click)="backToSeatSelection()"
+        [disabled]="loading"
+      >
+        İptal
+      </button>
+      <button
+        class="btn-pay"
+        (click)="completePayment()"
+        [disabled]="!isFormValid() || loading"
+      >
+        <span *ngIf="!loading">Ödemeyi Tamamla ({{ checkoutData.totalPrice }} TL)</span>
+        <span *ngIf="loading">İşleniyor...</span>
+      </button>
+    </div>
+  </div>
+</div>

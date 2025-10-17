@@ -1,0 +1,97 @@
+<div class="sefer-ekle-page" style="margin-top: -10px;">
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="gradient-text">Yeni Sefer</span> Oluştur<br />
+          Hızlı, kolay ve güvenli şekilde ekleyin
+        </h1>
+        <p class="hero-subtitle">
+          Yeni otobüs seferinizi aşağıdaki formu doldurarak sisteme ekleyebilirsiniz.
+        </p>
+
+        <div class="form-card">
+          <div class="form-fields">
+            <!-- Nereden -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="from">Nereden</label>
+                <select id="from" [(ngModel)]="journey.from" (click)="loadStations()">
+                  <option value="" disabled selected>Şehir seçin</option>
+                  <option *ngFor="let s of stations" [value]="s.city">{{ s.city }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Nereye -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="to">Nereye</label>
+                <select id="to" [(ngModel)]="journey.to" (click)="loadStations()">
+                  <option value="" disabled selected>Şehir seçin</option>
+                  <option *ngFor="let s of stations" [value]="s.city">{{ s.city }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tarih -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="date">Tarih</label>
+                <input type="date" id="date" [(ngModel)]="journey.date" />
+              </div>
+            </div>
+
+            <!-- Kalkış Saati -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="departure">Kalkış Saati</label>
+                <input type="time" id="departure" [(ngModel)]="journey.departure" />
+              </div>
+            </div>
+
+            <!-- Firma -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="provider">Firma</label>
+                <input type="text" id="provider" [(ngModel)]="journey.provider" placeholder="Örn: Metro Turizm" />
+              </div>
+            </div>
+
+            <!-- Fiyat -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="basePrice">Bilet Fiyatı (₺)</label>
+                <input type="number" id="basePrice" [(ngModel)]="journey.basePrice" placeholder="Örn: 250" />
+              </div>
+            </div>
+
+            <!-- Koltuk Sayısı -->
+            <div class="input-group">
+              <div class="input-wrapper">
+                <label for="totalSeat">Koltuk Sayısı</label>
+                <input type="number" id="totalSeat" [(ngModel)]="journey.totalSeat" placeholder="Örn: 45" />
+              </div>
+            </div>
+
+            <!-- Özellikler -->
+            <div class="input-group">
+              <label>Ekstra Özellikler</label>
+              <div class="checkboxes">
+                <label><input type="checkbox" [(ngModel)]="journey.isWifi" /> Wi-Fi</label>
+                <label><input type="checkbox" [(ngModel)]="journey.isService" /> Servis</label>
+                <label><input type="checkbox" [(ngModel)]="journey.isTv" /> TV</label>
+                <label><input type="checkbox" [(ngModel)]="journey.isAir" /> Klima</label>
+              </div>
+            </div>
+
+            <!-- Kaydet Butonu -->
+            <button class="btn-submit" (click)="createJourney()">
+              <span>Seferi Kaydet</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

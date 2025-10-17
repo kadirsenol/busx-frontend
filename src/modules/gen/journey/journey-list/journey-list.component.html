@@ -1,0 +1,82 @@
+<div class="journey-list-container">
+<div class="header">
+  <button class="back-button" (click)="backToSearch()">← Aramaya Dön</button>
+
+  <div class="search-info" *ngIf="searchParams">
+    <h2>{{searchParams.from}} → {{searchParams.to}}</h2>
+    <p class="date-info">{{searchParams.date}}</p>
+  </div>
+</div>
+
+  <div class="results-info">
+    <p>{{journeys.length}} sefer bulundu</p>
+  </div>
+
+  <div class="journey-list">
+    <div
+      *ngFor="let journey of journeys"
+      class="journey-card"
+      (click)="selectJourney(journey)">
+
+      <div class="journey-header">
+        <div class="provider">
+          <div class="provider-name">{{journey.provider}}</div>
+        </div>
+        <div class="journey-price">
+          <span class="price">{{journey.basePrice}} ₺</span>
+          <span class="price-label">Kişi başı</span>
+        </div>
+      </div>
+
+      <div class="journey-info">
+        <div class="time-section">
+          <div class="departure">
+            <div class="time">{{formatTime(journey.departure)}}</div>
+            <div class="location">{{journey.from}}</div>
+          </div>
+
+          <div class="route-line">
+            <div class="line"></div>
+            <div class="bus-icon">🚌</div>
+          </div>
+
+          <div class="arrival">
+            <div class="time">-</div>
+            <div class="location">{{journey.to}}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-features">
+        <span class="feature" *ngIf="journey.isWifi" title="WiFi">
+          📶 WiFi
+        </span>
+        <span class="feature" *ngIf="journey.isService" title="İkram">
+          ☕ İkram
+        </span>
+        <span class="feature" *ngIf="journey.isTv" title="TV">
+          📺 TV
+        </span>
+        <span class="feature" *ngIf="journey.isAir" title="Klima">
+          ❄️ Klima
+        </span>
+        <span class="seats" *ngIf="journey.totalSeat">
+          {{journey.totalSeat}} koltuk
+        </span>
+      </div>
+
+      <div class="journey-footer">
+        <button class="select-button">
+          Seçiniz →
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="journeys.length === 0" class="no-results">
+      <p>Aradığınız kriterlere uygun sefer bulunamadı.</p>
+      <button class="search-again-button" (click)="backToSearch()">
+        Yeni Arama Yap
+      </button>
+    </div>
+  </div>
+</div>

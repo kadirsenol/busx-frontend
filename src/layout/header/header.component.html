@@ -1,0 +1,48 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a routerLink="/">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+            <path d="M10 15h20M10 20h20M10 25h20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="15" cy="12" r="2" fill="white"/>
+            <circle cx="25" cy="12" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF6B35"/>
+                <stop offset="1" stop-color="#F7931E"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name">BusX</span>
+        </a>
+      </div>
+
+      <button class="mobile-menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" [class.active]="isMenuOpen">
+        <!-- Sefer Arama -->
+        <a routerLink="/gen" routerLinkActive="active" (click)="isMenuOpen = false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 19L14.65 14.65M17 9C17 13.4183 13.4183 17 9 17C4.58172 17 1 13.4183 1 9C1 4.58172 4.58172 1 9 1C13.4183 1 17 4.58172 17 9Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Sefer Arama</span>
+        </a>
+
+        <!-- Sefer Ekle (HER ZAMAN TURUNCU) -->
+        <a class="always-orange" routerLink="/gen/journey-form" routerLinkActive="active" (click)="isMenuOpen = false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 1V19M1 10H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Sefer Ekleme</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>

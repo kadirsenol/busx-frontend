@@ -1,0 +1,297 @@
+.journey-list-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* sol ve sağa dayama */
+  position: relative; /* ortadaki başlığı ortalamak için gerekli */
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  color: #007bff;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 16px;
+  transition: all 0.3s;
+}
+
+.back-button:hover {
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+/* Ortadaki sefer bilgisi */
+.search-info {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* tam ortalar */
+  text-align: center;
+}
+
+.search-info h2 {
+  font-size: 28px;
+  color: #333;
+  margin: 0; /* margin kaldırdık */
+}
+
+.date-info {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+.results-info {
+  background: #f8f9fa;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.results-info p {
+  margin: 0;
+  color: #666;
+  font-weight: 500;
+}
+
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.journey-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  max-height: 200px;
+}
+
+.journey-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  border-color: #e69113;
+}
+
+.journey-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.provider-name {
+  font-weight: 600;
+  font-size: 18px;
+  color: #333;
+}
+
+.journey-price {
+  text-align: right;
+}
+
+.price {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #007bff;
+}
+
+.price-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.journey-info {
+  margin-bottom: 20px;
+}
+
+.time-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.departure,
+.arrival {
+  flex: 1;
+}
+
+.departure {
+  text-align: left;
+}
+
+.arrival {
+  text-align: right;
+}
+
+.time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.location {
+  font-size: 14px;
+  color: #666;
+}
+
+.route-line {
+  flex: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #ddd;
+  z-index: 1;
+}
+
+.bus-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 24px;
+  background: white;
+  padding: 0 8px;
+}
+
+.journey-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.feature {
+  background: #f8f9fa;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.seats {
+  background: #e7f3ff;
+  color: #007bff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.journey-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Seçiniz butonu turuncu */
+.select-button {
+  background: #ff7f00; /* turuncu */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: -35px;
+}
+
+.select-button:hover {
+  background: #e67300; /* hover turuncu koyu ton */
+  transform: translateX(4px);
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.no-results p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.search-again-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.search-again-button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .journey-card {
+    padding: 16px;
+  }
+
+  .time-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .departure,
+  .arrival {
+    text-align: center;
+  }
+
+  .route-line {
+    width: 100%;
+    height: 40px;
+  }
+
+  .line {
+    width: 2px;
+    height: 100%;
+  }
+
+  .journey-features {
+    justify-content: center;
+  }
+
+  .journey-footer {
+    justify-content: center;
+  }
+
+  .select-button {
+    width: 100%;
+  }
+}

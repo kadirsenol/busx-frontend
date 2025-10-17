@@ -1,0 +1,97 @@
+<div class="seat-selection-container" *ngIf="!loading">
+  <div class="header">
+    <button class="back-button" (click)="backToList()">← Sefer Listesine Dön</button>
+    <div class="journey-info" *ngIf="journey">
+      <h2>{{journey.from}} → {{journey.to}}</h2>
+      <p class="provider">{{journey.provider}}</p>
+      <p class="departure">Kalkış: {{journey.departure}}</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-box available"></div>
+      <span>Boş Koltuk</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-box male"></div>
+      <span>Erkek Yolcu</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-box female"></div>
+      <span>Bayan Yolcu</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-box selected"></div>
+      <span>Seçilen Koltuk</span>
+    </div>
+  </div>
+
+  <div class="bus-layout">
+    <div class="bus-header">
+      <div class="driver-section">
+        <div class="steering-wheel">
+          <div class="wheel-ring"></div>
+          <div class="wheel-center"></div>
+          <div class="wheel-spokes">
+            <div class="spoke"></div>
+            <div class="spoke"></div>
+            <div class="spoke"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seats-container">
+      <div class="seat-row" *ngFor="let row of seats; let i = index">
+        <div class="seat-group left">
+          <div *ngIf="row[0]" [class]="getSeatClass(row[0])" (click)="selectSeat(row[0])"
+            [attr.title]="'Koltuk ' + row[0].number">
+            {{row[0].number}}
+          </div>
+          <div *ngIf="row[1]" [class]="getSeatClass(row[1])" (click)="selectSeat(row[1])"
+            [attr.title]="'Koltuk ' + row[1].number">
+            {{row[1].number}}
+          </div>
+        </div>
+
+        <div class="aisle"></div>
+
+        <div class="seat-group right">
+          <div *ngIf="row[2]" [class]="getSeatClass(row[2])" (click)="selectSeat(row[2])"
+            [attr.title]="'Koltuk ' + row[2].number">
+            {{row[2].number}}
+          </div>
+          <div *ngIf="row[3]" [class]="getSeatClass(row[3])" (click)="selectSeat(row[3])"
+            [attr.title]="'Koltuk ' + row[3].number">
+            {{row[3].number}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODERN SEÇİLEN KOLTUKLAR -->
+  <div class="selection-summary" *ngIf="selectedSeats.length > 0">
+    <h3>Seçilen Koltuklar:</h3>
+    <div class="selected-seats-list">
+      <span *ngFor="let seatNum of selectedSeats" class="selected-seat-badge">
+        {{ seatNum }}
+      </span>
+    </div>
+
+    <div class="total-info">
+      <p><strong>Toplam Koltuk:</strong> {{ selectedSeats.length }}</p>
+      <p><strong>Toplam Fiyat:</strong> {{ totalPrice | currency:'TRY':'symbol':'1.0-0' }}</p>
+    </div>
+
+    <button class="confirm-button" (click)="confirmSelection()">
+      Rezervasyon
+    </button>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Koltuklar yükleniyor...</p>
+</div>
